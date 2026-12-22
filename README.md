@@ -1,97 +1,108 @@
-# crossMouse 내려받기
+# crossMouse
 
-crossMouse의 설치 파일을 올리는 곳입니다. 키보드와 마우스 한 벌로 같은 네트워크의 Windows와 Mac을 함께 다루는 앱입니다.
+One keyboard and mouse for the Windows PCs and Macs on your desk. Push the cursor past the edge of one screen and it moves to the next computer, with Ctrl and ⌘ matched, the Korean 한/영 key, and copy and paste for text, images and files.
 
-- 웹사이트: https://crossmouse.app
-- 문의: support@crossmouse.app
-- 소스 코드는 이 저장소에 없습니다. 설치 파일만 있습니다.
-
-## 내려받기
-
-[Releases](../../releases/latest)에서 가장 최근 판을 받습니다.
-
-| 컴퓨터 | 파일 |
-|---|---|
-| Windows 10, 11 (64비트) | `crossmouse-windows-x64.exe` |
-| macOS 13 이상 (Apple Silicon, Intel) | `crossmouse-macos.dmg` |
-
-받은 파일이 맞는지 확인하려면 같은 판에 있는 `SHA256SUMS`와 비교합니다.
-
-```powershell
-Get-FileHash .\crossmouse-windows-x64.exe -Algorithm SHA256
-```
-
-```sh
-shasum -a 256 crossmouse-macos.dmg
-```
-
-## 설치
-
-두 컴퓨터에 모두 설치합니다. 둘은 같은 공유기에 연결돼 있어야 합니다.
-
-1. 키보드와 마우스가 연결된 컴퓨터에서 crossMouse를 켭니다. 화면에 6자리 연결 코드가 나옵니다.
-2. 다른 컴퓨터에서 crossMouse를 켜고 그 코드를 넣습니다.
-3. 커서를 화면 끝으로 밀면 옆 컴퓨터로 넘어갑니다.
-
-### Windows
-
-1. `crossmouse-windows-x64.exe`를 실행합니다. 설치에 관리자 권한이 필요합니다.
-2. "Windows의 PC 보호" 창(SmartScreen)이 뜨면 **추가 정보**를 누른 다음 **실행**을 누릅니다. 새로 나온 프로그램은 내려받은 사람이 아직 적어서 이 창이 뜰 수 있습니다.
-3. 처음 연결할 때 Windows 방화벽이 물으면 **개인 네트워크**를 허용합니다.
-
-### Mac
-
-1. `crossmouse-macos.dmg`를 열고 crossMouse를 응용 프로그램 폴더로 옮깁니다.
-2. 처음 열 때 "확인되지 않은 개발자" 경고가 뜨면 **시스템 설정 → 개인정보 보호 및 보안**으로 가서 아래쪽의 **그래도 열기**를 누릅니다.
-3. crossMouse가 **손쉬운 사용** 권한을 묻습니다. 키보드와 마우스 입력을 넣는 데 필요합니다. 화면 보기 기능을 쓰면 **화면 기록** 권한도 묻습니다.
-
-## 지우기
-
-- Windows: 설정 → 앱 → 설치된 앱에서 crossMouse를 제거합니다.
-- Mac: 응용 프로그램 폴더에서 crossMouse를 휴지통으로 옮깁니다.
-
----
-
-# crossMouse downloads
-
-This repository holds the installers for crossMouse, an app that shares one keyboard and mouse across Windows and Mac computers on the same network.
+This repository holds the installers. The source code is not public.
 
 - Website: https://crossmouse.app
-- Contact: support@crossmouse.app
-- The source code is not in this repository. It holds installers only.
+- Bugs and questions: support@crossmouse.app
 
-## Download
+<img src="https://crossmouse.app/shots/app-connect-top-en.png" alt="crossMouse settings window, Connect page: a 6-digit code to enter on the new device" width="720">
+
+## Install
+
+Run one line on each computer. It downloads the installer, checks its SHA-256, installs, and then asks for the 6-digit code shown on the main PC (press Enter on the main PC itself).
+
+**Windows 10, 11 (64-bit)**, in PowerShell:
+
+```powershell
+irm https://crossmouse.app/win | iex
+```
+
+**macOS 13 or later (Apple silicon, Intel)**, in Terminal:
+
+```sh
+curl -fsSL https://crossmouse.app/mac | sh
+```
+
+You can read the scripts first: [install.ps1](https://crossmouse.app/install.ps1) and [install.sh](https://crossmouse.app/install.sh). Windows asks for administrator approval once for the installer.
+
+Both computers must be on the same router.
+
+### Or download the file
 
 Get the newest version from [Releases](../../releases/latest).
 
 | Computer | File |
 |---|---|
 | Windows 10, 11 (64-bit) | `crossmouse-windows-x64.exe` |
-| macOS 13 or later (Apple Silicon, Intel) | `crossmouse-macos.dmg` |
+| macOS 13 or later | `crossmouse-macos.dmg` |
 
-To check a download, compare it with `SHA256SUMS` in the same release (commands above).
+## Check a download
 
-## Install
+Each release has a `SHA256SUMS` file listing the SHA-256 of every installer. Compute the hash of your file and compare it with the line for that file name.
 
-Install it on both computers. They must be on the same router.
+Windows (PowerShell):
 
-1. Start crossMouse on the computer that has the keyboard and mouse. It shows a 6-digit pairing code.
-2. Start crossMouse on the other computer and enter the code.
-3. Push the cursor past the edge of the screen and it moves to the next computer.
+```powershell
+Get-FileHash .\crossmouse-windows-x64.exe -Algorithm SHA256
+Select-String crossmouse-windows-x64.exe .\SHA256SUMS
+```
+
+Mac (Terminal):
+
+```sh
+shasum -a 256 crossmouse-macos.dmg
+grep crossmouse-macos.dmg SHA256SUMS
+```
+
+The two hashes must be identical.
+
+## Connect two computers
+
+1. On the computer that has the keyboard and mouse (the main PC), start crossMouse. It shows a 6-digit code.
+2. On the other computer, start crossMouse and enter the code.
+3. Push the cursor past the edge of the screen. It moves to the other computer.
+
+Connections are always encrypted. No account is needed for the free Lite plan.
 
 ### Windows
 
-1. Run `crossmouse-windows-x64.exe`. Installing needs administrator rights.
-2. If "Windows protected your PC" (SmartScreen) appears, click **More info**, then **Run anyway**. New programs can trigger this until enough people have downloaded them.
-3. If Windows Firewall asks on first connection, allow **Private networks**.
+- If "Windows protected your PC" (SmartScreen) appears, click **More info**, then **Run anyway**.
+- If Windows Firewall asks on first connection, allow **Private networks**.
 
 ### Mac
 
-1. Open `crossmouse-macos.dmg` and move crossMouse to Applications.
-2. If the first launch shows an "unidentified developer" warning, go to **System Settings → Privacy & Security** and click **Open Anyway** near the bottom.
-3. crossMouse asks for **Accessibility** permission, which it needs to send keyboard and mouse input. If you use screen viewing, it also asks for **Screen Recording**.
+- crossMouse asks for **Accessibility** permission, which it needs to send keyboard and mouse input. If you use screen viewing, it also asks for **Screen Recording**.
+- If macOS asks you to confirm opening the app, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+## Plans
+
+| Plan | Price | Includes |
+|---|---|---|
+| Lite | Free | 2 devices, copy and paste of text, images, formatted text and files up to 100MB, Ctrl/⌘ matching, the 한/영 key |
+| Duo | $9 | Lite, plus viewing another device's screen |
+| Pro | $39 | Duo, plus 5 devices, files of any size, virtual monitor, dragging a window to another device |
+
+Duo and Pro are one-time purchases, not subscriptions. Prices above are launch prices through January 31, 2027. Full refund within 30 days of payment. Updates, including new major versions, come at no extra charge. Tax calculated at checkout. Details: https://crossmouse.app/index-en#pricing
 
 ## Uninstall
 
 - Windows: Settings → Apps → Installed apps, then remove crossMouse.
 - Mac: move crossMouse from Applications to the Trash.
+
+## Support
+
+Bugs and questions: support@crossmouse.app. From the app, Settings → General can write a bug report and export a log; it sends nothing by itself.
+
+---
+
+## 한국어
+
+키보드와 마우스 하나로 같은 네트워크의 Windows와 Mac을 함께 쓰는 앱 crossMouse의 설치 파일 저장소입니다. 소스 코드는 공개하지 않습니다.
+
+- Windows 10, 11 (64비트), PowerShell: `irm https://crossmouse.app/win | iex`
+- macOS 13 이상, 터미널: `curl -fsSL https://crossmouse.app/mac | sh`
+- 직접 받으려면 [Releases](../../releases/latest)에서 파일을 받고, 같은 판의 `SHA256SUMS`와 해시를 비교합니다(위 "Check a download").
+- 요금제: Lite 무료, Duo $9, Pro $39(한 번 구매, 구독 아님). 결제 후 30일 안에 전액 환불합니다. 새 큰 버전까지 추가 비용 없이 업데이트합니다.
+- 웹사이트 https://crossmouse.app, 버그·문의 support@crossmouse.app
