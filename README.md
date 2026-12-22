@@ -84,7 +84,7 @@ Connections are always encrypted. No account is needed for the free Lite plan.
 | Duo | $9 | Lite, plus viewing another device's screen |
 | Pro | $39 | Duo, plus 5 devices, files of any size, virtual monitor, dragging a window to another device |
 
-Duo and Pro are one-time purchases, not subscriptions. Prices above are launch prices through January 31, 2027. Full refund within 30 days of payment. Updates, including new major versions, come at no extra charge. Details: https://crossmouse.app/index-en.html#pricing
+Duo and Pro are one-time purchases, not subscriptions. Prices above are launch prices through January 31, 2027. Full refund within 30 days of payment. Updates, including new major versions, come at no extra charge. Tax calculated at checkout. Details: https://crossmouse.app/index-en#pricing
 
 ## Uninstall
 
